@@ -1,0 +1,521 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+  background:#f2f5fb;
+  color:#1f2937;
+}
+
+.navbar{
+  background:#5A86E5;
+  color:white;
+  padding:16px 40px;
+  display:flex;
+  align-items:center;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:600;
+}
+
+/* Push links to right */
+.nav-links{
+  margin-left:auto;
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+
+.nav-links a{
+  color:white;
+  text-decoration:none;
+  font-size:15px;
+}
+
+/* USER MENU */
+.user-menu{
+  position:relative;
+}
+
+.user-icon{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  cursor:pointer;
+  
+}
+
+/* DROPDOWN */
+.dropdown{
+  position:absolute;
+  right:0;
+  top:48px;
+  background:white;
+  color:#1f2937;
+  border-radius:10px;
+  width:180px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+  display:none;
+  overflow:hidden;
+  z-index:999;
+}
+
+.dropdown a{
+  display:block;
+  padding:12px 16px;
+  text-decoration:none;
+  color:#1f2937;
+  font-size:14px;
+}
+
+.dropdown a:hover{
+  background:#f2f5fb;
+}
+
+
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:30px 20px 50px;
+}
+
+.hero{
+  background:#EAF1FF;
+  padding:50px;
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.hero h1{
+  font-size:34px;
+  line-height:1.3;
+}
+
+.hero p{
+  margin:15px 0 25px;
+  color:#3e6cad;
+}
+
+.hero img{
+  width:340px;
+}
+
+
+.btn{
+  background:#5A86E5;
+  color:white;
+  border:none;
+  padding:12px 26px;
+  border-radius:10px;
+  font-size:15px;
+  cursor:pointer;
+  transition:all 0.3s ease;
+}
+
+.btn:hover{
+  background:#4a73d6;
+  transform:translateY(-1px);
+}
+
+.trusted-doctors{
+  margin-top:60px;
+}
+
+.trusted-doctors h2{
+  font-size:26px;
+  margin-bottom:30px;
+}
+
+.trusted-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+}
+
+.trusted-card{
+  background:white;
+  padding:25px;
+  border-radius:16px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.trusted-card img{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  margin-bottom:12px;
+}
+
+.trusted-card h4{
+  font-size:16px;
+  margin-bottom:5px;
+}
+
+.trusted-card p{
+  font-size:14px;
+  color:#6b7280;
+  margin-bottom:15px;
+}
+
+
+.section-title{
+  font-size:26px;
+  margin-bottom:25px;
+}
+
+.layout{
+  display:flex;
+  gap:30px;
+  margin-top:30px;
+  max-width:1200px;
+  margin-left:auto;
+  margin-right:auto;
+  padding:0 20px;
+}
+
+.sidebar{
+  width:220px;
+  max-height:80vh;
+  overflow-y:auto;
+  padding-right:5px;
+}
+
+.filter-btn{
+  width:100%;
+  padding:12px;
+  margin-bottom:12px;
+  background:#f2f5fb;
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  cursor:pointer;
+  text-align:left;
+  font-weight:500;
+  color:#1f2937;
+  transition:all 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active{
+  background:#5A86E5;
+  color:white;
+}
+
+
+.card-grid{
+  flex:1;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:22px;
+}
+
+.card{
+  background:white;
+  padding:24px;
+  border-radius:16px;
+  text-align:center;
+  box-shadow:0 12px 30px rgba(0,0,0,.08);
+  margin-bottom: 10px;
+}
+
+.card img{
+  width:120px;
+  height:120px;
+  object-fit:cover;
+  border-radius:50%;
+  margin-bottom:12px;
+  border:2px solid #5A86E5;
+  transition:0.3s;
+}
+
+.card img:hover{
+  transform:scale(1.05);
+}
+
+.card h4{
+  font-size:16px;
+  margin-bottom:4px;
+}
+
+.card p{
+  font-size:14px;
+  color:#6b7280;
+  margin-bottom:14px;
+}
+
+.form-box{
+  background:white;
+  max-width:420px;
+  margin:60px auto;
+  padding:40px;
+  border-radius:16px;
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.form-box h2{
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.form-box input{
+  width:100%;
+  padding:12px;
+  margin-bottom:15px;
+  border:1px solid #e5e7eb;
+  border-radius:10px;
+}
+
+.appointment-layout{
+  max-width:1000px;
+  margin:auto;
+  background:white;
+  padding:40px;
+  border-radius:18px;
+  display:flex;
+  gap:40px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.appointment-left img{
+  width:220px;
+  border-radius:14px;
+}
+
+.appointment-left h2{
+  margin-top:15px;
+}
+
+.appointment-left p{
+  color:#6b7280;
+  margin:6px 0;
+}
+
+.calendar-section{
+  flex:1;
+}
+
+.date-picker{
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #e5e7eb;
+  margin-bottom:20px;
+}
+
+
+.slots{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(100px,1fr));
+  gap:12px;
+}
+
+.slot{
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #5A86E5;
+  text-align:center;
+  cursor:pointer;
+  font-size:14px;
+  color:#5A86E5;
+}
+
+.slot.active{
+  background:#5A86E5;
+  color:white;
+}
+
+/* visually indicate disabled slots (past or already booked) */
+.slot[data-disabled="true"]{
+  opacity:0.45;
+  cursor:not-allowed;
+  border-color:#cbd5e1; /* lighter border */
+  color:#9ca3af; /* muted text color */
+  background:transparent;
+}
+
+.appointment-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:22px;
+  margin-top:20px;
+}
+
+.appointment-card{
+  background:white;
+  padding:20px;
+  border-radius:16px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.appointment-card.cancelled{
+  opacity:0.6;
+}
+
+.appointment-card button{
+  background:#ef4444;
+  color:white;
+  padding:6px 12px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+.appointment-card button:hover{
+  background:#dc2626;
+}
+
+
+.footer{
+  background:#5A86E5;
+  color:white;
+  text-align:center;
+  padding:18px;
+  margin-top:auto;
+}
+
+
+
+
+/* Each admin section as a card */
+.admin-section{
+  background:white;
+  padding:28px;
+  border-radius:18px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.08);
+  margin-bottom:30px;
+}
+
+/* Section titles */
+.admin-section h2{
+  font-size:22px;
+  margin-bottom:18px;
+  border-bottom:1px solid #e5e7eb;
+  padding-bottom:10px;
+}
+
+/* Add doctor form layout */
+.add-doctor-form{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+}
+
+/* Inputs inside admin */
+.add-doctor-form input{
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #e5e7eb;
+  font-size:14px;
+}
+
+/* Admin buttons */
+.add-doctor-form button{
+  grid-column:span 2;
+  background:#5A86E5;
+  color:white;
+  border:none;
+  padding:12px;
+  border-radius:10px;
+  font-size:15px;
+  cursor:pointer;
+}
+
+.add-doctor-form button:hover{
+  background:#4a73d6;
+}
+
+
+#adminList div{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:14px 0;
+  border-bottom:1px solid #e5e7eb;
+}
+
+/* Doctor name stays left */
+#adminList div span,
+#adminList div p{
+  flex:1;
+  font-size:15px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* Remove button stays right */
+#adminList button{
+  margin-left:auto;
+  background:#ef4444;
+  color:white;
+  border:none;
+  padding:6px 16px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+#adminList button:hover{
+  background:#dc2626;
+}
+
+
+.admin-doctor-row{
+  display:flex;
+  align-items:center;
+  padding:14px 0;
+  border-bottom:1px solid #e5e7eb;
+}
+
+.admin-doctor-row span{
+  flex:1;
+  font-size:15px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.admin-doctor-row button{
+  margin-left:auto;
+  background:#ef4444;
+  color:white;
+  border:none;
+  padding:6px 16px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.admin-doctor-row button:hover{
+  background:#dc2626;
+}
+
+
+.navbar{
+  display:flex;
+  align-items:center;
+}
+
+/* Push logout button to right */
+.logout-btn{
+  margin-left:auto;
+  background:white;
+  color:#5A86E5;
+  border:none;
+  padding:8px 18px;
+  border-radius: 10px;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+
+
+
+
+

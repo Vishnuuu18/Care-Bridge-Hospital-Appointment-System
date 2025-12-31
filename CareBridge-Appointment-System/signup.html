@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="checkUser()">
+
+<div class="navbar">
+  <div class="logo">CareBridge</div>
+
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="doctors.html">All Doctors</a>
+
+    <!-- LOGIN / SIGNUP -->
+    <a href="login.html" id="loginLink">Login</a>
+    <a href="signup.html" id="signupLink">Sign Up</a>
+
+    <a href="admin-login.html">Admin</a>
+
+    <!-- USER DROPDOWN (HIDDEN INITIALLY) -->
+    <div class="user-menu" id="userMenu" style="display:none;">
+    </div>
+  </div>
+</div>
+
+<div class="form-box">
+  <h2>Signup</h2>
+
+  <input id="name" placeholder="Name">
+  <input id="age" placeholder="Age">
+  <input id="username" placeholder="Username">
+  <input id="email" placeholder="Email (optional)">
+  <input id="password" type="password" placeholder="Password">
+  <input id="mobile" placeholder="Mobile Number">
+
+  <button class="btn" onclick="signup()">Create Account</button>
+</div>
+
+<!-- load toast helper first so any scripts use toasts instead of alerts -->
+<script src="toast.js"></script>
+<script src="script.js"></script>
+
+<script>
+  // preserve any existing signup handler (if script.js or other defines it)
+  (function () {
+    if (!window) return;
+    if (typeof window._orig_signup === 'undefined') {
+      window._orig_signup = typeof window.signup === 'function' ? window.signup : null;
+    }
+
+    // lightweight toast (uses global showToast if available)
+    function showToastSafe(msg, ok = true, duration = 2500) {
+      if (typeof window.showToast === 'function') {
+        window.showToast(msg, { success: ok, duration });
+        return;
+      }
+      // fallback non-blocking toast
+      const id = 'sb_toast';
+      let el = document.getElementById(id);
+      if (!el) {
+        el = document.createElement('div');
+        el.id = id;
+        Object.assign(el.style, {
+          position: 'fixed',
+          right: '16px',
+          top: '16px',
+          zIndex: 99999,
+          padding: '8px 12px',
+          borderRadius: '6px',
+          color: '#fff',
+          fontFamily: 'sans-serif',
+          boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
+          opacity: '0',
+          transition: 'opacity 0.2s, transform 0.2s',
+          transform: 'translateY(-6px)'
+        });
+        document.body.appendChild(el);
+      }
+      el.textContent = msg;
+      el.style.background = ok ? '#28a745' : '#d9534f';
+      el.style.opacity = '1';
+      el.style.transform = 'translateY(0)';
+      clearTimeout(el._t);
+      el._t = setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+      }, duration);
+    }
+
+    // validate phone: allow digits, optional +, spaces, hyphens; require 10-15 digits
+    function isValidPhone(input) {
+      if (!input) return false;
+      const digits = input.replace(/\D/g, '');
+      return digits.length >= 10 && digits.length <= 15;
+    }
+
+    // wrapper signup that validates phone then delegates to original handler if present
+    window.signup = function () {
+      try {
+        const mobileEl = document.getElementById('mobile');
+        const mobile = mobileEl ? mobileEl.value.trim() : '';
+
+        if (!isValidPhone(mobile)) {
+          showToastSafe('Enter a valid phone number (10–15 digits).', false);
+          if (mobileEl) mobileEl.focus();
+          return;
+        }
+
+        // phone validated — delegate to original signup if available
+        if (typeof window._orig_signup === 'function') {
+          return window._orig_signup();
+        }
+
+        // else, if a registerUser exists (different flow), try to call it with best-effort mapping
+        if (typeof window.registerUser === 'function') {
+          const name = (document.getElementById('name') || {}).value || '';
+          const username = (document.getElementById('username') || {}).value || '';
+          const password = (document.getElementById('password') || {}).value || '';
+          const role = 'patient'; // default
+          // registerUser expects (email, password, role) — use username as email if no email field
+          const emailLike = username || (name ? name.replace(/\s+/g, '').toLowerCase() + '@local' : 'user@local');
+          window.registerUser(emailLike, password, role);
+          return;
+        }
+
+        // no original handler — inform user via toast (no alerts)
+        showToastSafe('Phone valid. Signup handler not found; contact admin.', false);
+      } catch (err) {
+        console.error('signup wrapper error:', err);
+        showToastSafe('Unexpected error during signup validation.', false);
+      }
+    };
+  })();
+</script>
+</body>
+</html>

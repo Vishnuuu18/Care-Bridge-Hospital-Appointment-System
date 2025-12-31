@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Doctor Dashboard - CareBridge</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .dash{max-width:980px;margin:30px auto;padding:20px}
+    .appointment-card{border:1px solid #e8e8e8;padding:12px;border-radius:6px;margin-bottom:10px}
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <div class="logo">CareBridge</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="#" onclick="doctorLogout()">Logout</a>
+    </div>
+  </div>
+
+  <div class="dash">
+    <h1 id="docTitle">Doctor Dashboard</h1>
+    <p id="docInfo">Loading...</p>
+    <section id="appointmentsSection">
+      <h2>Appointments</h2>
+      <div id="doctorAppointments"></div>
+    </section>
+  </div>
+
+  <div class="footer">© 2025 CareBridge</div>
+
+  <script src="toast.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function(){
+      if(typeof window.loadDoctorDashboard === 'function'){
+        window.loadDoctorDashboard();
+      }
+    });
+  </script>
+</body>
+</html>

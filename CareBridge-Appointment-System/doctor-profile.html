@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Doctor Appointment</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="loadProfile();checkUser()">
+
+<div class="navbar">
+  <div class="logo">CareBridge</div>
+
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="doctors.html">All Doctors</a>
+    <a href="signup.html" id="signupLink">Sign Up</a>
+    <a href="admin-login.html">Admin</a>
+
+    <!-- USER DROPDOWN -->
+    <div class="user-menu" id="userMenu" style="display:none;">
+      <img src="images/images.png" class="user-icon" onclick="toggleUserMenu()">
+      <div class="dropdown" id="dropdown">
+        <a href="patient-dashboard.html">Patient Dashboard</a>
+        <a href="#" onclick="logout()">Logout</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="container">
+
+  <div class="appointment-layout">
+
+    <!-- LEFT -->
+    <div class="appointment-left">
+      <img src="https://via.placeholder.com/220">
+      <h2 id="docName"></h2>
+      <p id="docSpec"></p>
+      <p id="docFee"></p>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="calendar-section">
+      <h3>Select Date</h3>
+      <input type="date" class="date-picker" onchange="loadBookedSlots()">
+
+      <h3>Select Time Slot</h3>
+      <div class="slots">
+        <div class="slot" onclick="selectSlot(this)">09:00 AM</div>
+        <div class="slot" onclick="selectSlot(this)">09:30 AM</div>
+        <div class="slot" onclick="selectSlot(this)">10:00 AM</div>
+        <div class="slot" onclick="selectSlot(this)">10:30 AM</div>
+        <div class="slot" onclick="selectSlot(this)">11:00 AM</div>
+        <div class="slot" onclick="selectSlot(this)">11:30 AM</div>
+        <div class="slot" onclick="selectSlot(this)">02:00 PM</div>
+        <div class="slot" onclick="selectSlot(this)">02:30 PM</div>
+        <div class="slot" onclick="selectSlot(this)">03:00 PM</div>
+      </div>
+
+      <br>
+      <button class="btn" onclick="confirmAppointment()">Confirm Appointment</button>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">© 2025 CareBridge Hospital</div>
+
+<script src="script.js"></script>
+
+<script>
+(function () {
+  // set min date for the date-picker to today to prevent selecting past dates
+  try {
+    const dateEl = document.querySelector('.date-picker');
+    if (dateEl) {
+      const t = new Date();
+      const yyyy = t.getFullYear();
+      const mm = String(t.getMonth() + 1).padStart(2, '0');
+      const dd = String(t.getDate()).padStart(2, '0');
+      const iso = `${yyyy}-${mm}-${dd}`;
+      dateEl.min = iso;
+      // if no value chosen yet, default to today
+      if (!dateEl.value) dateEl.value = iso;
+      // load slots for the default date
+      setTimeout(() => { try { if (typeof loadBookedSlots === 'function') loadBookedSlots(); } catch(e){console.error(e);} }, 50);
+    }
+  } catch (e) { console.error('date-picker init error', e); }
+  // helper: find selected slot (tries common selectors)
+  function getSelectedSlotText() {
+    const selectors = ['.slot.selected', '.slot.active', '.slot[data-selected="1"]'];
+    for (const sel of selectors) {
+      const el = document.querySelector(sel);
+      if (el) return el.textContent.trim();
+    }
+    // fallback: if any slot has inline style indicating selection, try that
+    const slots = Array.from(document.querySelectorAll('.slot'));
+    const picked = slots.find(s => s.classList.contains('selected') || s.classList.contains('active'));
+    return picked ? picked.textContent.trim() : '';
+  }
+
+  // Override/define confirmAppointment used by the page's button
+  window.confirmAppointment = function () {
+    const dateEl = document.querySelector('.date-picker');
+    const date = dateEl ? dateEl.value : '';
+    const time = getSelectedSlotText();
+
+    if (!date || !time) {
+      if (window.showToast) window.showToast('Please select date and time slot', { success: false });
+      return;
+    }
+
+    const doctor = (document.getElementById('docName') || {}).innerText || 'Doctor';
+
+    // Use the same logged-in marker this app uses: localStorage.loggedUser
+    const logged = (function(){ try { return JSON.parse(localStorage.getItem('loggedUser')); } catch { return null; } })();
+    const email = logged && (logged.username || logged.email);
+
+    if (!email) {
+      // not logged in -> go to login page
+      window.location.href = 'login.html';
+      return;
+    }
+
+    // prefer existing createBooking if available
+    if (typeof createBooking === 'function') {
+      // pass username/email to createBooking so it can save the booking
+      createBooking({ email, doctor, date, time });
+      // give toast a moment to display, then redirect to patient dashboard
+      setTimeout(() => { window.location.href = 'patient-dashboard.html'; }, 700);
+      return;
+    }
+
+    // fallback: persist booking directly to localStorage and redirect
+    try {
+      const BOOKINGS_KEY = 'appointments'; // use existing appointments key in this project
+      const bookings = JSON.parse(localStorage.getItem(BOOKINGS_KEY) || '[]');
+      const id = Date.now();
+      const booking = { id, doctorId: new URLSearchParams(window.location.search).get('id'), username: email, date, slot: time, cancelled: false };
+      bookings.push(booking);
+      localStorage.setItem(BOOKINGS_KEY, JSON.stringify(bookings));
+      if (window.showToast) window.showToast('Booking created', { success: true });
+      setTimeout(() => { window.location.href = 'patient-dashboard.html'; }, 700);
+    } catch (err) {
+      console.error('Booking error:', err);
+      if (window.showToast) window.showToast('Unable to create booking', { success: false });
+    }
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="loadAdmin(); loadAppointmentsAdmin()">
+
+<script>
+  if(!localStorage.getItem("admin")){
+    alert("Unauthorized access");
+    window.location="admin-login.html";
+  }
+</script>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">Admin Dashboard</div>
+  <button class="logout-btn" onclick="adminLogout()">Logout</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+  <div class="admin-section">
+    <h2>Add Doctor</h2>
+    <div class="add-doctor-form">
+      <input type="text" id="name" placeholder="Doctor Name">
+      <input type="text" id="spec" placeholder="Specialization">
+      <input type="number" id="fee" placeholder="Consultation Fee">
+      <input type="file" id="image">
+      <button onclick="addDoctor()">Add Doctor</button>
+    </div>
+  </div>
+
+  <div class="admin-section">
+    <h2>Doctors List</h2>
+    <div id="adminList"></div>
+  </div>
+
+  <div class="admin-section">
+    <h2>Appointments</h2>
+    <div id="appointmentList" class="appointment-grid"></div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

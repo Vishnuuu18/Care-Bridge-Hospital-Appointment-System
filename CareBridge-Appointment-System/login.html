@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="checkUser()">
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">CareBridge</div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="doctors.html">All Doctors</a>
+    <a href="signup.html">Sign Up</a>
+  </div>
+</div>
+
+<!-- LOGIN FORM -->
+<div class="form-box">
+  <h2>User Login</h2>
+
+  <input id="loginUsername" placeholder="Username or Email">
+  <input id="loginPassword" type="password" placeholder="Password">
+
+  <button class="btn" onclick="loginUser()">Login</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

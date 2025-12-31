@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Patient Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="checkUser(); loadPatientAppointments()">
+
+<div class="navbar">
+  <div class="logo">CareBridge</div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="doctors.html">All Doctors</a>
+    <a href="login.html" id="loginLink">Login</a>
+    <a href="signup.html" id="signupLink">Sign Up</a>
+    <a href="admin-login.html">Admin</a>
+
+    <!-- USER DROPDOWN -->
+    <div class="user-menu" id="userMenu" style="display:none;">
+      <img src="images/images.png" class="user-icon" onclick="toggleUserMenu()">
+      <div class="dropdown" id="dropdown">
+        <a href="patient-dashboard.html">Dashboard</a>
+        <a href="#" onclick="logout()">Logout</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <h2>My Appointments</h2>
+  <div id="appointmentList" class="appointment-grid"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>All Doctors</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="loadFilters(); loadDoctors(); checkUser()">
+
+<div class="navbar">
+  <div class="logo">CareBridge</div>
+
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="doctors.html">All Doctors</a>
+
+    <!-- LOGIN / SIGNUP -->
+    <a href="login.html" id="loginLink">Login</a>
+    <a href="signup.html" id="signupLink">Sign Up</a>
+
+    <a href="admin-login.html">Admin</a>
+
+    <!-- USER DROPDOWN (HIDDEN INITIALLY) -->
+    <div class="user-menu" id="userMenu" style="display:none;">
+      <img src="images/images.png" class="user-icon" onclick="toggleUserMenu()">
+      <div class="dropdown" id="dropdown">
+        <a href="patient-dashboard.html">Patient Dashboard</a>
+        <a href="#" onclick="logout()">Logout</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+ <div class="main-content">
+    <div class="layout">
+      <div class="sidebar" id="filterContainer"></div>
+      <div id="doctorList" class="card-grid"></div>
+    </div>
+  </div>
+
+
+<div class="footer">© 2025 CareBridge Hospital</div>
+<script src="script.js"></script>
+</body>
+</html>
